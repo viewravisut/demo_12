@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-export function AnomalyEyeLogo(props: SVGProps<SVGSVGElement>) {
+export function PrototypeLogo(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -14,9 +14,10 @@ export function AnomalyEyeLogo(props: SVGProps<SVGSVGElement>) {
       strokeLinejoin="round"
       {...props}
     >
-      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-      <circle cx="12" cy="12" r="3" />
-      <path d="M7 12a5.002 5.002 0 0 0 5 5 5.002 5.002 0 0 0 5-5" />
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <path d="M8 8h8" />
+      <path d="M8 12h8" />
+      <path d="M8 16h4" />
     </svg>
   );
 }

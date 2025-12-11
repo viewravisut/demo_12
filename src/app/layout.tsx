@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'AnomalyEye',
+  title: 'Prototype',
   description: 'Anomaly Detection & Alert Interpretation',
 };
 

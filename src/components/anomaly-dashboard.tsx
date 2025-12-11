@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -36,23 +36,6 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
 import { interpretJsonAlerts } from "@/ai/flows/interpret-json-alerts";
 
-const formSchema = z.object({
-  csvFile:
-    typeof window === "undefined"
-      ? z.any()
-      : z
-          .instanceof(FileList)
-          .refine((files) => files?.length === 1, "A CSV file is required.")
-          .refine(
-            (files) => files?.[0]?.type === "text/csv",
-            "File must be a CSV."
-          )
-          .refine(
-            (files) => files?.[0]?.size <= 5 * 1024 * 1024,
-            `File size must be less than 5MB.`
-          ),
-});
-
 type Status = "idle" | "processing" | "success" | "error";
 
 const sampleAlert = {
@@ -66,6 +49,23 @@ const sampleAlert = {
   description:
     "CPU utilization has spiked to a critical level, indicating potential system overload or a runaway process.",
 };
+
+const formSchema = z.object({
+    csvFile: z
+        .any()
+        .refine(
+            (files) => typeof window === 'undefined' || (files instanceof FileList && files.length > 0),
+            "A CSV file is required."
+        )
+        .refine(
+            (files) => typeof window === 'undefined' || (files instanceof FileList && files?.[0]?.type === "text/csv"),
+            "File must be a CSV."
+        )
+        .refine(
+            (files) => typeof window === 'undefined' || (files instanceof FileList && files?.[0]?.size <= 5 * 1024 * 1024),
+            `File size must be less than 5MB.`
+        ),
+});
 
 export function AnomalyDashboard() {
   const [status, setStatus] = useState<Status>("idle");

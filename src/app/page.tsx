@@ -1,5 +1,5 @@
 import { AnomalyDashboard } from "@/components/anomaly-dashboard";
-import { AnomalyEyeLogo } from "@/components/icons";
+import { PrototypeLogo } from "@/components/icons";
 
 export default function Home() {
   return (
@@ -7,8 +7,8 @@ export default function Home() {
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 items-center space-x-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center space-x-2">
-            <AnomalyEyeLogo className="h-6 w-6 text-primary" />
-            <span className="font-bold text-lg">AnomalyEye</span>
+            <PrototypeLogo className="h-6 w-6 text-primary" />
+            <span className="font-bold text-lg">Prototype</span>
           </div>
         </div>
       </header>
